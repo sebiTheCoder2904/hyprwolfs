@@ -3,8 +3,8 @@ source /opt/gow/bash-lib/utils.sh
 
 ARCH_CONTAINER="arch-wolf"
 
-export DESKTOP_SESSION=sway
-export XDG_CURRENT_DESKTOP=sway
+# export DESKTOP_SESSION=hyprland
+# export XDG_CURRENT_DESKTOP=hyprland
 export XDG_SESSION_TYPE="wayland"
 export XDG_DATA_HOME="$HOME/.local/share"
 export _JAVA_AWT_WM_NONREPARENTING=1
@@ -16,10 +16,14 @@ export QT_ENABLE_HIGHDPI_SCALING=1
 export DISPLAY=:0
 export $(dbus-launch)
 export REAL_WAYLAND_DISPLAY=$WAYLAND_DISPLAY
+
 # export XDG_RUNTIME_DIR=/run/host/run/user/wolf/
 # export PULSE_SERVER="unix:$XDG_RUNTIME_DIR/pulse-socket"
 
 
+export GAMESCOPE_WIDTH=${GAMESCOPE_WIDTH:-1919}
+export GAMESCOPE_HEIGHT=${GAMESCOPE_HEIGHT:-1079}
+export GAMESCOPE_REFRESH=${GAMESCOPE_REFRESH:-60}
 
 if [ ! -d "$HOME/.config/hypr" ]; then
     set default config
@@ -44,5 +48,6 @@ if ! distrobox list | grep -q "$ARCH_CONTAINER"; then
     distrobox enter "$ARCH_CONTAINER" -- sudo pacman -Syu --noconfirm hyprland quickshell kitty fastfetch rofi xorg-xwayland
   fi
 
+/usr/local/bin/distrobox enter arch-wolf -- bash -l -c "export XDG_RUNTIME_DIR=/run/host/run/user/wolf/ && export PULSE_SERVER=unix:/run/host/run/user/wolf/pulse-socket && export PULSE_COOKIE=/run/host/home/retro/.config/pulse/cookie && export WLR_BACKENDS=libinput && WLR_BACKENDS=libinput && exec start-hyprland"
 
-dbus-run-session -- /usr/local/bin/distrobox enter arch-wolf -- bash -l -c "export XDG_RUNTIME_DIR=/run/host/run/user/wolf/ && export PULSE_SERVER=unix:/run/host/run/user/wolf/pulse-socket && export PULSE_COOKIE=/run/host/home/retro/.config/pulse/cookie && exec start-hyprland"
+# /usr/local/bin/distrobox enter arch-wolf -- bash -l -c "export XDG_RUNTIME_DIR=/run/host/run/user/wolf/ && export PULSE_SERVER=unix:/run/host/run/user/wolf/pulse-socket && export PULSE_COOKIE=/run/host/home/retro/.config/pulse/cookie && WLR_BACKENDS=wayland && gamescope -w $GAMESCOPE_WIDTH -h $GAMESCOPE_HEIGHT -r $GAMESCOPE_REFRESH -f --expose-wayland -- Hyprland"
